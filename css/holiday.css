@@ -1,0 +1,77 @@
+/* Temporary home page holiday palette and effects. Remove the holiday.css link to restore the normal theme. */
+.holiday-season {
+  --accent: #b51f35;
+  --accent-deep: #7e1425;
+  --accent-soft: #f5e2dc;
+  background:
+    radial-gradient(circle at top left, rgba(32, 112, 74, 0.17), transparent 27%),
+    linear-gradient(180deg, #f5f3e9 0%, #fbfaf5 100%);
+}
+
+.holiday-season .site-header {
+  background: linear-gradient(120deg, #123e31 0%, #174d39 62%, #7e1425 100%);
+}
+
+.holiday-season .brand img {
+  width: 270px;
+  max-height: 70px;
+  object-fit: contain;
+}
+
+.holiday-season .eyebrow,
+.holiday-season .section-intro {
+  color: #a62235;
+}
+
+.holiday-season .button.primary {
+  background: linear-gradient(135deg, #b51f35, #8f192b);
+  box-shadow: 0 10px 22px rgba(143, 25, 43, 0.2);
+}
+
+.holiday-season .panel-accent {
+  background: linear-gradient(135deg, #28724d, #174d39);
+}
+
+.holiday-season .process-number,
+.holiday-season .portal-tag {
+  color: #a62235;
+}
+
+.holiday-season .cta-banner {
+  background: linear-gradient(120deg, #143f32 0%, #1d6243 65%, #9b1d31 100%);
+}
+
+.holiday-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.holiday-flake {
+  position: absolute;
+  top: -12px;
+  left: var(--flake-x);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  background: rgba(255, 255, 255, 0.94);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 95%, 50% 72%, 21% 95%, 32% 57%, 2% 35%, 39% 35%);
+  opacity: var(--flake-opacity);
+  transform: rotate(0deg);
+  animation: holiday-fall var(--flake-duration) linear var(--flake-delay) infinite;
+}
+
+@keyframes holiday-fall {
+  to { transform: translate3d(8vw, 105vh, 0) rotate(540deg); }
+}
+
+@media (max-width: 760px) {
+  .holiday-season .brand img { width: 225px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-flake { animation-duration: 30s; }
+}
+
