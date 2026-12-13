@@ -108,12 +108,13 @@ $assignedIncomingRequests = count(array_filter($incomingRequests, static fn(arra
     <title>Admin Dashboard | Bani Global Logistics Limited</title>
     <meta name="description" content="Administrative dashboard for visibility into revenue, quotes, operations, and staff workload.">
     <link rel="stylesheet" href="/css/style.css">
+      <script src="/js/holiday.js" defer></script>
   </head>
-  <body class="dashboard-page">
+  <body class="dashboard-page holiday-season">
     <header class="site-header">
       <div class="nav-wrap">
         <a class="brand" href="index.html" aria-label="Bani Global Logistics Limited home">
-          <img src="/logo.png" alt="Bani Global Logistics Limited Logo">
+          <img src="/images/logo-transparent.png" alt="Bani Global Logistics Limited Logo">
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
         <nav id="site-navigation" class="site-nav" aria-label="Main navigation">

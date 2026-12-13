@@ -32,8 +32,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="referrer" content="no-referrer">
     <title>Reset Portal Password | Bani Global Logistics Limited</title>
     <link rel="stylesheet" href="/css/style.css">
+      <script src="/js/holiday.js" defer></script>
   </head>
-  <body class="dashboard-page">
+  <body class="dashboard-page holiday-season">
     <main class="dashboard-shell">
       <section class="dashboard-hero">
         <div>

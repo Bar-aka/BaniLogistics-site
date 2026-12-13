@@ -3,6 +3,8 @@
     return;
   }
 
+  if (document.querySelector(".holiday-snow")) return;
+
   const snow = document.createElement("div");
   snow.className = "holiday-snow";
   snow.setAttribute("aria-hidden", "true");
