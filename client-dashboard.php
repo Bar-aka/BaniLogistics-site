@@ -276,9 +276,9 @@ $convertedIncomingRequests = array_values(array_filter(
         <article class="dashboard-card">
           <h3>Support Contacts</h3>
           <ul class="dashboard-list">
-            <li><span>Operations<br><small>ops@banilogistics.co.ke</small></span><span>+254 782 013 236</span></li>
+            <li><span>Operations<br><small>operations@banilogistics.co.ke</small></span><span>+254 782 013 236</span></li>
             <li><span>Accounts<br><small>accounts@banilogistics.co.ke</small></span><span>Invoice desk</span></li>
-            <li><span>Support<br><small>support@banilogistics.co.ke</small></span><span>Follow-ups</span></li>
+            <li><span>Support<br><small>operations@banilogistics.co.ke</small></span><span>Follow-ups</span></li>
           </ul>
         </article>
       </section>
