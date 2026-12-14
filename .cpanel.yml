@@ -27,6 +27,7 @@ deployment:
     - /bin/cp -R portal-data.php $DEPLOYPATH
     - /bin/cp -R password-reset.php $DEPLOYPATH
     - /bin/cp -R public-tracking.php $DEPLOYPATH
+    - /bin/cp -R carrier-tracking.php $DEPLOYPATH
     - /bin/cp -R supplier-orders.php $DEPLOYPATH
     - /bin/cp -R supplier-order-document.php $DEPLOYPATH
     - /bin/cp -R storage $DEPLOYPATH
