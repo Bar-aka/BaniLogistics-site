@@ -6,7 +6,7 @@
     <title>Track Shipment | Bani Global Logistics Limited</title>
     <meta
       name="description"
-      content="Track your Bani Global Logistics Limited shipment using a shipment reference number."
+      content="Track Bani Logistics shipments through Aramex, DHL, FedEx, UPS, or a Bani reference."
     >
     <link rel="stylesheet" href="css/style.css">
       <script src="/js/holiday.js" defer></script>
@@ -34,7 +34,7 @@
         <div class="eyebrow">Shipment tracking</div>
         <h1>Check cargo status in one place.</h1>
         <p>
-          The public page shows a general shipment milestone only. Sign in to the client portal for detailed progress and invoice information.
+          Track Aramex, DHL, FedEx, and UPS shipments directly from this page, or use a Bani shipment reference.
         </p>
       </section>
 
@@ -42,21 +42,29 @@
         <div class="page-grid">
           <article class="tracking-card">
             <h3>Track Shipment</h3>
-            <p>Enter a shipment reference to review the current status update.</p>
+            <p>Enter a tracking number and choose where it was shipped. Carrier updates will appear here on Bani’s page.</p>
+            <label for="trackingCarrier">Carrier</label>
+            <select id="trackingCarrier" class="form-control">
+              <option value="bani">Bani Logistics reference</option>
+              <option value="aramex">Aramex</option>
+              <option value="dhl">DHL</option>
+              <option value="fedex">FedEx</option>
+              <option value="ups">UPS</option>
+            </select>
             <div class="tracking-search">
-              <input id="trackingInput" type="text" placeholder="Enter your shipment reference">
-              <button id="trackButton" type="button">Track Now</button>
+              <input id="trackingInput" type="text" placeholder="Enter shipment or tracking number" aria-label="Shipment or tracking number">
+              <button id="trackButton" type="button">Track Shipment</button>
             </div>
 
             <div class="status-card" id="trackingStatus">
               <span id="statusBadge">Tracking Status</span>
               <h4 id="statusTitle">Shipment received and pending next movement update.</h4>
               <p id="statusText">
-                Enter a shipment reference to view the latest movement update.
+                Choose a carrier and enter its tracking number to view live updates.
               </p>
               <p id="statusSource" class="muted">Tracking source will appear after lookup.</p>
               <ul class="list status-list" id="statusDetails">
-                <li>Use the shipment reference provided by Bani Logistics.</li>
+                <li>Choose the carrier that has your shipment.</li>
               </ul>
             </div>
           </article>
