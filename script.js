@@ -276,6 +276,7 @@ if (document.readyState === "loading") {
 
 
 const trackingInput = document.getElementById("trackingInput");
+const trackingCarrier = document.getElementById("trackingCarrier");
 const trackButton = document.getElementById("trackButton");
 const trackingStatus = document.getElementById("trackingStatus");
 const statusBadge = document.getElementById("statusBadge");
@@ -310,7 +311,7 @@ function fallbackTrackingResult(key) {
     badge: "Not Found",
     title: "No shipment was found for that reference.",
     text: "Check the reference and try again, or contact operations for help.",
-    source: "General public tracking",
+    source: "Bani Logistics tracking",
     details: ["Detailed shipment updates are available after signing in to the client portal."]
   };
 }
@@ -335,14 +336,48 @@ function mapApiTrackingResult(payload, key) {
   return {
     badge: publicStatus,
     title: "Shipment status: " + publicStatus + ".",
-    text: "This is a general public update. Sign in to the client portal for detailed progress and invoice information.",
-    source: "General public tracking",
+    text: "This is a general Bani Logistics status update. Sign in to the client portal for detailed progress and invoice information.",
+    source: "Bani Logistics tracking",
     details: ["Reference: " + key, "Sign in to the client portal for detailed updates."]
   };
 }
 
-async function fetchTrackingResult(key) {
+function mapCarrierTrackingResult(payload, key) {
+  if (!payload || payload.success !== true) {
+    return {
+      badge: "Tracking unavailable",
+      title: payload && payload.message ? payload.message : "The carrier could not return tracking details.",
+      text: "Check the number and selected carrier, then try again. If the issue continues, contact operations.",
+      source: "Carrier tracking",
+      details: ["Tracking number: " + key]
+    };
+  }
+
+  const events = Array.isArray(payload.events) ? payload.events : [];
+  const details = events.map(function (event) {
+    return [event.date, event.location, event.description].filter(Boolean).join(" · ");
+  }).filter(Boolean);
+
+  return {
+    badge: payload.public_status || "Tracking update",
+    title: payload.public_status ? "Shipment status: " + payload.public_status + "." : "Shipment updates found.",
+    text: payload.latest_event || "The carrier has not posted a movement update yet.",
+    source: (payload.carrier || "Carrier") + " live tracking",
+    details: details.length ? details : ["Tracking number: " + key, "No scan history is available yet."]
+  };
+}
+
+async function fetchTrackingResult(key, carrier) {
   try {
+    if (carrier !== "bani") {
+      const response = await fetch(
+        "/carrier-tracking.php?tracking_number=" + encodeURIComponent(key) + "&carrier=" + encodeURIComponent(carrier),
+        { headers: { Accept: "application/json" } }
+      );
+      const payload = await response.json();
+      return mapCarrierTrackingResult(payload, key);
+    }
+
     const response = await fetch("/public-tracking.php?reference=" + encodeURIComponent(key), {
       headers: { Accept: "application/json" }
     });
@@ -353,8 +388,8 @@ async function fetchTrackingResult(key) {
       badge: "Unavailable",
       title: "Tracking is temporarily unavailable.",
       text: "Please try again shortly or contact operations for help.",
-      source: "General public tracking",
-      details: ["Detailed shipment updates remain available in the client portal."]
+      source: carrier === "bani" ? "Bani Logistics tracking" : "Carrier tracking",
+      details: ["Tracking number: " + key]
     };
   }
 }
@@ -364,15 +399,16 @@ async function renderTrackingResult() {
     return;
   }
 
-  const key = trackingInput.value.trim().toUpperCase();
+  const key = trackingInput.value.trim();
+  const carrier = trackingCarrier ? trackingCarrier.value : "bani";
 
   if (!key) {
     renderStatusCard({
       badge: "Tracking Status",
       title: "Enter a tracking number.",
-      text: "Enter the shipment reference for a general status update.",
-      source: "General public tracking",
-      details: ["Sign in to the client portal for detailed progress and invoice information."]
+      text: "Enter a Bani reference or choose a carrier and enter its tracking number.",
+      source: "Bani Logistics tracking",
+      details: ["Choose Aramex, DHL, FedEx, or UPS to view carrier updates here."]
     });
     return;
   }
@@ -380,12 +416,12 @@ async function renderTrackingResult() {
   renderStatusCard({
     badge: "Searching",
     title: "Looking up shipment details.",
-    text: "Please wait while we check the live tracking system.",
-    source: "Tracking source: checking API",
-    details: ["Reference: " + key]
+    text: "Please wait while we check the selected tracking service.",
+    source: carrier === "bani" ? "Bani Logistics tracking" : carrier.toUpperCase() + " live tracking",
+    details: ["Tracking number: " + key]
   });
 
-  const result = await fetchTrackingResult(key);
+  const result = await fetchTrackingResult(key, carrier);
   renderStatusCard(result);
 }
 
@@ -401,7 +437,6 @@ if (trackingInput) {
     }
   });
 }
-
 
 // Accessible collapsible navigation for smaller screens.
 document.querySelectorAll(".nav-toggle").forEach(function (button) {
